@@ -1,0 +1,34 @@
+{
+  "name": "admin-portal",
+  "version": "1.0.0",
+  "description": "Standalone administrative dashboard for student advising management",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "open index.html",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "admin",
+    "dashboard",
+    "student",
+    "advising",
+    "management"
+  ],
+  "author": "DECEE-AdviSync",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/admin-portal.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "notes": {
+    "backend": "None - All data is hardcoded in js/mock-data.js",
+    "authentication": "Session-based with localStorage (demo credentials in README.md)",
+    "browser_support": "Chrome 90+, Firefox 88+, Safari 14+, Edge 90+"
+  }
+}

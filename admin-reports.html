@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdviSync — System Reports</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<script>if(localStorage.getItem("darkMode")==="true")document.body.classList.add("dark-mode")</script>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div class="brand-text">
+                <h6>AdviSync</h6>
+                <small>Admin Panel</small>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-section-label">Main</div>
+            <div class="nav-divider"></div>
+            <a href="admin-dashboard.html" class="nav-link">
+                <i class="bi bi-speedometer2"></i>
+                <span class="link-text">Dashboard</span>
+            </a>
+            <a href="admin-users.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span class="link-text">User Management</span>
+            </a>
+
+            <div class="nav-section-label">Data</div>
+            <div class="nav-divider"></div>
+            <a href="admin-curriculum.html" class="nav-link">
+                <i class="bi bi-journal-code"></i>
+                <span class="link-text">Curriculum</span>
+            </a>
+            <a href="admin-advising.html" class="nav-link">
+                <i class="bi bi-person-check"></i>
+                <span class="link-text">Advising</span>
+            </a>
+            <a href="admin-reports.html" class="nav-link active">
+                <i class="bi bi-bar-chart-line"></i>
+                <span class="link-text">Reports</span>
+            </a>
+            <a href="admin-bulk.html" class="nav-link">
+                <i class="bi bi-gear-wide-connected"></i>
+                <span class="link-text">Bulk Tools</span>
+            </a>
+
+            <div class="nav-section-label">Account</div>
+            <div class="nav-divider"></div>
+            <a href="admin-profile.html" class="nav-link">
+                <i class="bi bi-person"></i>
+                <span class="link-text">Profile</span>
+            </a>
+            <a href="admin-settings.html" class="nav-link">
+                <i class="bi bi-gear"></i>
+                <span class="link-text">Settings</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="avatar">—</div>
+                <div class="user-info">
+                    <div class="user-name">Loading...</div>
+                    <div class="user-id">—</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-content" id="mainContent">
+
+        <div class="topbar">
+            <div class="d-flex align-items-center">
+                <button class="hamburger-btn" id="hamburgerBtn"><i class="bi bi-list"></i></button>
+                <div class="topbar-left">
+                    <h1>System Reports</h1>
+                    <p id="topbarClock"></p>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-circle-btn" id="darkModeBtn" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <button class="topbar-circle-btn" title="Notifications" id="notifBtn">
+                    <i class="bi bi-bell-fill"></i>
+                    <span class="notif-badge">0</span>
+                </button>
+                <div class="profile-wrapper" id="profileWrapper">
+                    <div class="d-flex align-items-center gap-1" style="cursor:pointer;" id="profileToggle">
+                        <div class="profile-btn">—</div>
+                        <i class="bi bi-chevron-down profile-chevron"></i>
+                    </div>
+                    <div class="profile-dropdown">
+                        <div class="dropdown-header"><div class="dropdown-avatar">—</div><div><div class="dropdown-name">Loading...</div><div class="dropdown-role">Administrator</div></div></div>
+                        <div class="dropdown-info">
+                            <div class="dropdown-info-row"><span class="dropdown-info-label">Department</span><span class="dropdown-info-value">—</span></div>
+                            <div class="dropdown-info-row"><span class="dropdown-info-label">College</span><span class="dropdown-info-value">—</span></div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="admin-profile.html" class="dropdown-action"><i class="bi bi-person"></i> Profile</a>
+                        <a href="admin-settings.html" class="dropdown-action"><i class="bi bi-gear"></i> Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-action logout" onclick="window.location.href='index.html'"><i class="bi bi-box-arrow-left"></i> Sign out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-body">
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 gap-3">
+                <div>
+                    <div class="section-header mb-0"><span>Specialized System Reports</span></div>
+                    <p style="font-size: 0.82rem; color: var(--dlsu-gray-400); margin: 0;">Generate granular reports on enrollment, failed units, course performance, and faculty workload.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <select class="form-select form-select-sm" id="academicYear" style="max-width: 170px; border-color: var(--dlsu-gray-200); font-size: 0.82rem;">
+                        <option value="2025-2026" selected>AY 2025–2026</option>
+                        <option value="2024-2025">AY 2024–2025</option>
+                        <option value="2023-2024">AY 2023–2024</option>
+                    </select>
+                    <button class="btn btn-sm px-3" id="exportBtn" style="background: var(--dlsu-green); color: white; font-weight: 600; border-radius: 8px; font-size: 0.82rem; white-space: nowrap;">
+                        <i class="bi bi-download me-1"></i> Export
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-card mb-4">
+                <div class="card-body-inner p-0">
+                    <ul class="nav user-tabs" id="reportTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="enrollment-tab" data-bs-toggle="tab" data-bs-target="#enrollmentPanel" type="button" role="tab" aria-selected="true">
+                                <i class="bi bi-graph-up-arrow me-2"></i>Enrollment
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="failed-tab" data-bs-toggle="tab" data-bs-target="#failedPanel" type="button" role="tab" aria-selected="false">
+                                <i class="bi bi-exclamation-diamond me-2"></i>Failed Units
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="course-tab" data-bs-toggle="tab" data-bs-target="#coursePanel" type="button" role="tab" aria-selected="false">
+                                <i class="bi bi-journal-text me-2"></i>Course Performance
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="workload-tab" data-bs-toggle="tab" data-bs-target="#workloadPanel" type="button" role="tab" aria-selected="false">
+                                <i class="bi bi-person-workspace me-2"></i>Faculty Workload
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade show active" id="enrollmentPanel" role="tabpanel">
+                            <div class="px-4 py-4">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" id="enrollTotal">—</div>
+                                            <div class="report-metric-label">Total Enrolled</div>
+                                            <div class="report-metric-change" id="enrollTotalChange"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" id="enrollBscpe">—</div>
+                                            <div class="report-metric-label">BSCpE</div>
+                                            <div class="report-metric-change" id="enrollBscpeChange"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" id="enrollBsece">—</div>
+                                            <div class="report-metric-label">BSECE</div>
+                                            <div class="report-metric-change" id="enrollBseceChange"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" id="enrollRetention">—</div>
+                                            <div class="report-metric-label">Retention Rate</div>
+                                            <div class="report-metric-change" id="enrollRetentionChange"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-lg-7">
+                                        <div class="report-chart-card">
+                                            <div class="report-chart-header">
+                                                <span>Year-on-Year Enrollment Trend</span>
+                                            </div>
+                                            <div style="height: 280px;">
+                                                <canvas id="enrollmentTrendChart"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="report-chart-card">
+                                            <div class="report-chart-header">
+                                                <span>Distribution by Year Level</span>
+                                            </div>
+                                            <div class="d-flex justify-content-center align-items-center" style="height: 280px;">
+                                                <div style="max-width: 220px; width: 100%;">
+                                                    <canvas id="yearDistChart"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="failedPanel" role="tabpanel">
+                            <div class="px-4 py-4">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-sm-4">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" style="color: var(--dlsu-green);" id="safStudents">—</div>
+                                            <div class="report-metric-label">Safe (&lt;15 units)</div>
+                                            <div class="report-metric-sublabel">No intervention needed</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="report-metric-card border-warning-card">
+                                            <div class="report-metric-value" style="color: var(--dlsu-warning);" id="warnStudents">—</div>
+                                            <div class="report-metric-label">Warning (15–24 units)</div>
+                                            <div class="report-metric-sublabel">Requires monitoring</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="report-metric-card border-critical-card">
+                                            <div class="report-metric-value" style="color: var(--dlsu-danger);" id="critStudents">—</div>
+                                            <div class="report-metric-label">Critical (25+ units)</div>
+                                            <div class="report-metric-sublabel">Immediate intervention</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                    <select class="form-select form-select-sm" id="failedStatusFilter" style="max-width: 170px; border-color: var(--dlsu-gray-200); font-size: 0.82rem;">
+                                        <option value="all">All Statuses</option>
+                                        <option value="warning">Warning Only</option>
+                                        <option value="critical">Critical Only</option>
+                                    </select>
+                                    <select class="form-select form-select-sm" id="failedProgramFilter" style="max-width: 140px; border-color: var(--dlsu-gray-200); font-size: 0.82rem;">
+                                        <option value="all">All Programs</option>
+                                        <option value="BSCpE">BSCpE</option>
+                                        <option value="BSECE">BSECE</option>
+                                    </select>
+                                    <div class="input-group" style="max-width: 260px;">
+                                        <span class="input-group-text" style="background: var(--dlsu-gray-50); border-color: var(--dlsu-gray-200); color: var(--dlsu-gray-400);"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control form-control-sm" id="failedSearch" placeholder="Search student..." style="border-color: var(--dlsu-gray-200); font-size: 0.82rem;">
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Student ID</th>
+                                                <th>Full Name</th>
+                                                <th>Program</th>
+                                                <th>Year</th>
+                                                <th>Failed Units</th>
+                                                <th>Status</th>
+                                                <th>Adviser</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="failedBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="coursePanel" role="tabpanel">
+                            <div class="px-4 py-4">
+                                <div class="report-chart-card mb-4">
+                                    <div class="report-chart-header">
+                                        <span>Pass vs Fail Rate by Course</span>
+                                        <select class="form-select form-select-sm" id="courseProgramFilter" style="max-width: 130px; border-color: var(--dlsu-gray-200); font-size: 0.78rem;">
+                                            <option value="BSCpE">BSCpE</option>
+                                            <option value="BSECE">BSECE</option>
+                                        </select>
+                                    </div>
+                                    <div style="height: 300px;">
+                                        <canvas id="coursePerformanceChart"></canvas>
+                                    </div>
+                                </div>
+
+                                <div class="section-header mb-3"><span>Bottleneck Courses</span></div>
+                                <p style="font-size: 0.78rem; color: var(--dlsu-gray-400); margin-bottom: 1rem;">Courses with a failure rate above 20% are flagged as potential bottlenecks.</p>
+                                <div class="row g-3" id="bottleneckGrid"></div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="workloadPanel" role="tabpanel">
+                            <div class="px-4 py-4">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" id="totalPlans">—</div>
+                                            <div class="report-metric-label">Total Study Plans</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" style="color: var(--dlsu-green);" id="reviewedPlans">—</div>
+                                            <div class="report-metric-label">Reviewed</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" style="color: var(--dlsu-warning);" id="pendingPlans">—</div>
+                                            <div class="report-metric-label">Pending</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="report-metric-card">
+                                            <div class="report-metric-value" id="completionRate">—</div>
+                                            <div class="report-metric-label">Completion Rate</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Professor</th>
+                                                <th>Department</th>
+                                                <th>Total Advisees</th>
+                                                <th>Plans Reviewed</th>
+                                                <th>Pending</th>
+                                                <th style="width: 25%;">Progress</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="workloadBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin-reports.js"></script>
+    <script src="js/notifications.js"></script>
+</body>
+</html>
